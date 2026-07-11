@@ -11,13 +11,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Controlador reactivo que expone el flujo de eventos de reserva.
- *
- * No hay conexión a base de datos: las reservas se generan en memoria con
- * Flux.just() y se procesan de forma no bloqueante mediante operadores
- * funcionales de Project Reactor.
- */
+/**Controlador reactivo que expone el flujo de eventos de reserva.*/
 @RestController
 public class ReservationController {
 
