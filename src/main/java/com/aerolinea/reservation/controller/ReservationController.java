@@ -11,40 +11,31 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Controlador reactivo que expone el flujo de eventos de reserva.
- *
- * No hay conexión a base de datos: las reservas se generan en memoria con
- * Flux.just() y se procesan de forma no bloqueante mediante operadores
- * funcionales de Project Reactor.
- */
+/**Controlador reactivo que expone el flujo de eventos de reserva.
+ * Las reservas se generan en memoria con Flux.just() y se procesan de forma no bloqueante mediante operadores
+ * funcionales de Project Reactor.*/
 @RestController
 public class ReservationController {
 
     @GetMapping(value = "/api/reservations/stream", produces = MediaType.APPLICATION_JSON_VALUE)
     public Flux<ReservationEvent> streamReservations() {
 
-        // 5 reservas en memoria: 3 válidas y 2 inválidas (una por precio <= 0,
-        // otra por lista de emails vacía).
+        // 5 reservas en memoria: 3 válidas y 2 inválidas (una por precio <= 0, otra por lista de emails vacía).
         ReservationEvent valida1 = new ReservationEvent(
-                "R-001", "Ana Torres", 250.0,
-                List.of("ana.torres@example.com"));
+                "R-001", "Ana Torres", 250.0, List.of("ana.torres45@gmail.com"));
 
         ReservationEvent invalidaPorPrecio = new ReservationEvent(
-                "R-002", "Luis Paredes", 0.0,
-                List.of("luis.paredes@example.com"));
+                "R-002", "Luis Paredes", 0.0, List.of("luis.paredes@gmail.com"));
 
         ReservationEvent valida2 = new ReservationEvent(
-                "R-003", "Maria Gomez", 180.5,
-                Arrays.asList("maria.gomez@example.com", "backup@example.com"));
+                "R-003", "Maria Gomez", 180.5, Arrays.asList("mariagomez13@gmail.com", "incorrecto@gmail.com"));
 
         ReservationEvent invalidaPorEmails = new ReservationEvent(
                 "R-004", "Carlos Ruiz", 320.0,
                 Collections.emptyList());
 
         ReservationEvent valida3 = new ReservationEvent(
-                "R-005", "Sofia Vega", 410.75,
-                List.of("sofia.vega@example.com"));
+                "R-005", "Sofia Vega", 410.75, List.of("sofia_vega4@gmail.com"));
 
         // Reserva genérica que se entrega SOLO si el flujo queda vacío tras el filtro.
         ReservationEvent reservaPorDefecto = new ReservationEvent(

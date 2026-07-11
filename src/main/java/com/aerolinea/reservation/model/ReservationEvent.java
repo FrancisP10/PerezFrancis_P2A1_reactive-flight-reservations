@@ -1,22 +1,11 @@
 package com.aerolinea.reservation.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Evento de reserva 100% inmutable.
- *
- * Reglas de inmutabilidad aplicadas:
- *  - Clase declarada como {@code final}: no puede extenderse para alterar su comportamiento.
- *  - Todos los atributos son {@code final}: se asignan una única vez, en el constructor.
- *  - No existen setters: el estado no puede modificarse después de crear el objeto.
- *  - Copia defensiva en el constructor: se construye una nueva lista a partir de la
- *    recibida por parámetro, de modo que si el llamador modifica la lista original
- *    después de crear el evento, el estado interno de este objeto no se ve afectado.
- *  - Copia defensiva en el getter: se retorna una nueva lista en cada llamada, de modo
- *    que quien reciba el resultado no pueda mutar la colección interna del objeto.
- */
+/**Evento de reserva 100% inmutable.*/
 public final class ReservationEvent {
 
     private final String id;
@@ -28,7 +17,9 @@ public final class ReservationEvent {
         this.id = id;
         this.passengerName = passengerName;
         this.price = price;
-        this.emails = (emails == null) ? new ArrayList<>() : new ArrayList<>(emails);
+        this.emails = (emails == null)
+                ? Collections.emptyList()
+                : Collections.unmodifiableList(new ArrayList<>(emails));
     }
 
     public String getId() {
@@ -45,7 +36,7 @@ public final class ReservationEvent {
 
     public List<String> getEmails() {
         // Copia defensiva: se devuelve una copia nueva, nunca la referencia interna.
-        return new ArrayList<>(emails);
+        return Collections.unmodifiableList(new ArrayList<>(emails));
     }
 
     @Override
